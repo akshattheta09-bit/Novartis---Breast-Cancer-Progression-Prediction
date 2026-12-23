@@ -35,4 +35,4 @@ python -m pip install -r requirements.txt
 python smoke_test.py
 ```
 
-This executes the revised notebook on simulated tables, checks a planted risk signal and verifies reversed submission ordering. The CSV stays in a temporary directory. No competition records or predictions are included. Revised competition scores are pending a Kaggle run.
+This executes the revised notebook code and idea on simulated tables, checks a planted risk signal and verifies reversed submission ordering. The CSV stays in a temporary directory. No competition records or predictions are included. Revised competition scores are pending a Kaggle run.
