@@ -2,9 +2,23 @@
 
 Given the first 99 days of treatment records, which patients are likely to experience progression sooner? This project produces one relative risk score per patient for the [Novartis Kaggle competition](https://www.kaggle.com/competitions/novartis-breastcancer). Higher means earlier predicted progression. Scores are ranks, not probabilities or clinical recommendations.
 
+## V8 experiment
+
+[Open Day99_V8.ipynb](Day99_V8.ipynb) to test a target above 0.75. Saved registry results from the same 15 validation folds are V4 **0.64266**, V6 **0.64227** and V7 **0.63162**. V8 has passed synthetic checks only. Its Kaggle score is pending.
+
+1. Import V8 in a private competition notebook, attach the Novartis data and keep internet disabled. Use CPU. Leave both optional paths empty for the primary run.
+2. Run all and compare the V4 control with 0.64266. Check the paired gains, wins and seed scores in the final cell. V8 equally weights V4, regularized pair ranking with stumps, timeline stumps, and a correction trained on inner out-of-fold ranks. Masked reconstruction and subgroup interactions are fitted inside training partitions.
+3. Review the prediction preview and confirm the export name. The default is V8 even if it underperforms. To switch, edit EXPORT in the final cell. Save and run all before submitting. Kaggle evaluates hidden patients separately. No competition data or saved predictions belong in source control.
+
+Optional TabPFN adds a separate four-horizon comparison and blend. Supply trusted, compatible local classifier weights and offline dependencies only after verifying license and competition terms. This optional path has not been tested. See [Prior Labs](https://github.com/PriorLabs/TabPFN) for setup.
+
+Run `python -m pip install -r requirements.txt` and `python test_v8.py` for a synthetic regression check. The test runs in a temporary directory and checks V4 reproduction, missing records, medication transitions, all 15 folds and reversed test ID order. Synthetic scores do not estimate competition performance.
+
+## Background
+
 **[Read the illustrated project guide](Day99_Guide.pdf)** · [Run the revised notebook](Novartis_Day99.ipynb) · [Inspect the original baseline](Original_baseline.ipynb)
 
-## Run on Kaggle
+## Earlier Day 99 workflow
 
 1. Join the competition and attach its data to a Kaggle notebook. Import Novartis_Day99.ipynb.
 2. Check that DATA_DIR points to the directory containing train.csv, test.csv, sample_submission.csv and the train and test subfolders. Keep internet off. CPU is sufficient.
