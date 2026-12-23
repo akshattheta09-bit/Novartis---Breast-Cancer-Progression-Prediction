@@ -50,3 +50,12 @@ python smoke_test.py
 ```
 
 This executes the revised notebook code and idea on simulated tables, checks a planted risk signal and verifies reversed submission ordering. The CSV stays in a temporary directory. No competition records or predictions are included. Revised competition scores are pending a Kaggle run.
+
+## Local CV Results (5-Fold Stratified, Day 99 Leak-Free)
+| Model | Mean C-index | Std |
+| --- | :---: | :---: |
+| **Clean trees (XGBoost)** | **0.6353** | 0.0235 |
+| Blend (Clean trees + Clean Cox) | 0.6352 | 0.0200 |
+| All features (8 tables) | 0.6213 | 0.0240 |
+| Clean Cox | 0.6156 | 0.0138 |
+| Base (patient table only) | 0.6142 | 0.0180 |
